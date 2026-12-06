@@ -1,6 +1,6 @@
 # MIDAS | Solana Data Reliability Observatory
 
-Open-source release candidate built from 6 December 2026 during the Long Tail hackathon. **Not yet a submitted contest entry.** A read-only audit tool for researchers and developers who need to inspect data quality before interpreting sampled Solana DEX market data.
+Open-source release candidate built from 6 December 2026 during the Long Tail hackathon. **Submitted to the Long Tail Analytics, Data & Media track on 6 December 2026. Judging pending.** A read-only audit tool for researchers and developers who need to inspect data quality before interpreting sampled Solana DEX market data.
 
 ## Run
 Python 3.10+; standard library only. From the project directory:
@@ -29,13 +29,17 @@ Standalone HTML generated from a JSON report. Search, filter flagged rows, view 
 Source documentation: https://docs.coingecko.com/ ; https://solana.com/docs/rpc/http/getmultipleaccounts ; https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/
 
 ## Submission readiness
-Live API and Solana account-observation checks have passed. Still required: verify redistribution terms before publishing any real market data, public repository, public reproducible demo, 2–4 screenshots and a public demo video (maximum 3 minutes). No submission or prize is claimed.
+Live API and Solana account-observation checks have passed. The repository, reproducible public demo, two screenshots and public demo video are available. The entry was submitted on 6 December 2026. Receipt of the entry does not establish eligibility, selection or a prize. Verify redistribution terms before publishing any real market data.
 
 ## Public demo and recorded evidence
-Open docs/index.html for the self-contained public demonstration. The interactive rows and RPC outcomes are synthetic; the separate, dated evidence panel reports the aggregate authorized live integration test. Live mode is reproducible with an independently authorized Analyst API key; keep generated market reports private unless your licence expressly allows redistribution. The demo does not share the applicant's credentials or provide reusable CoinGecko data. Source code is MIT; no third-party data or branding rights are granted. AI-assisted development, with human review requested before the final submission.
+
+- [Interactive synthetic demo](https://michelerizzato81.github.io/midas-solana-observatory/)
+- [54-second demo video on X](https://x.com/michelerizzato_/status/2129630962266886472)
+
+Open docs/index.html for the self-contained public demonstration. The interactive rows and RPC outcomes are synthetic; the separate, dated evidence panel reports the aggregate authorized live integration test. Live mode is reproducible with an independently authorized Analyst API key; keep generated market reports private unless your licence expressly allows redistribution. The demo does not share the applicant's credentials or provide reusable CoinGecko data. Source code is MIT; no third-party data or branding rights are granted. AI-assisted development.
 
 ## Build window
-All Observatory source and integration features in this release were developed on 6 December 2026. No claim is made that the project is already deployed or accepted by the contest.
+All Observatory source and integration features in this release were developed on 6 December 2026. No claim is made that the project has been accepted for a prize.
 
 ## Screenshots
 
