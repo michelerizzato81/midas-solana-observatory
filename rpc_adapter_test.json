@@ -1,0 +1,8 @@
+{
+  "test": "known public SPL Token program and wrapped SOL mint only; not a market pool validation",
+  "collected_at": "2026-12-06T16:02:20.805827+00:00",
+  "slot": 478241727,
+  "observed": 2,
+  "requested": 2,
+  "status": "PASS"
+}

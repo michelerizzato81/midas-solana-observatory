@@ -1,0 +1,48 @@
+# MIDAS | Solana Data Reliability Observatory
+
+Open-source release candidate built from 6 December 2026 during the Long Tail hackathon. **Not yet a submitted contest entry.** A read-only audit tool for researchers and developers who need to inspect data quality before interpreting sampled Solana DEX market data.
+
+## Run
+Python 3.10+; standard library only. From the project directory:
+```sh
+python3 quality.py --self-test
+python3 -m unittest -v test_observatory
+python3 observatory.py --mode demo --output output/demo
+```
+Open output/demo/index.html in a browser. This mode uses wholly synthetic market data and RPC outcomes.
+
+## How CoinGecko API is used
+Live mode requests the first bounded sample (maximum 20 rows) from the Solana trending-pools endpoint. An authorized Analyst API key must be supplied as COINGECKO_ANALYST_API_KEY in the process environment. Never include a key in source, a browser page, a screenshot, or a public report. See .env.example (placeholder only; it is not automatically loaded).
+```sh
+python3 observatory.py --mode live --output private_output/live
+```
+The CLI checks sampled collection age, duplicate identifiers, missing/invalid numeric fields and valid base58 public-key length. Collection time is not quote time. CoinGecko data is attributed in the generated report. Live collection was tested successfully on 6 December 2026: 20 CoinGecko pool rows were retrieved and all 20 distinct addresses were observed through the public Solana RPC. No raw live market data or credentials are included in this repository. Do not publish market-data snapshots without reviewing the applicable API licence and attribution requirements.
+
+## How Solana is used
+The read-only public getMultipleAccounts RPC method queries deduplicated sampled pool addresses using finalized commitment. Missing accounts at the reported slot are distinct from unavailable evidence. The returned account owner/executable metadata provides limited context; existence does not establish DEX pool identity, market price correctness, liquidity accuracy or consensus health. A separate adapter test using two known public protocol accounts passed; this was not a market-pool test. No wallet, trading, transaction or payment.
+
+## Dashboard
+Standalone HTML generated from a JSON report. Search, filter flagged rows, view count charts and export the report. Synthetic and live modes are labeled and cannot be mixed. No externally loaded JavaScript. No server or network request is needed to view the generated report.
+
+## Tests and limitations
+21 Python tests passed (7 base + 14 integration and validation tests). Chromium desktop/mobile rendering, search, filters and JSON export have been checked using the synthetic demonstration. No independent market price validation, exhaustive market coverage or production-readiness claim. No API credentials, private records, real funds or fabricated live observations.
+Source documentation: https://docs.coingecko.com/ ; https://solana.com/docs/rpc/http/getmultipleaccounts ; https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/
+
+## Submission readiness
+Live API and Solana account-observation checks have passed. Still required: verify redistribution terms before publishing any real market data, public repository, public reproducible demo, 2–4 screenshots and a public demo video (maximum 3 minutes). No submission or prize is claimed.
+
+## Public demo and recorded evidence
+Open docs/index.html for the self-contained public demonstration. The interactive rows and RPC outcomes are synthetic; the separate, dated evidence panel reports the aggregate authorized live integration test. Live mode is reproducible with an independently authorized Analyst API key; keep generated market reports private unless your licence expressly allows redistribution. The demo does not share the applicant's credentials or provide reusable CoinGecko data. Source code is MIT; no third-party data or branding rights are granted. AI-assisted development, with human review requested before the final submission.
+
+## Build window
+All Observatory source and integration features in this release were developed on 6 December 2026. No claim is made that the project is already deployed or accepted by the contest.
+
+## Screenshots
+
+Desktop preview of the public demonstration (synthetic interactive data and separately recorded live test summary):
+
+![Desktop demonstration](screenshots/desktop.png)
+
+Narrow-screen preview:
+
+![Narrow-screen demonstration](screenshots/narrow.png)

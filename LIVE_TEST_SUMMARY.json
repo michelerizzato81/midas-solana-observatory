@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-12-06T16:12:43.399018+00:00",
+  "market_rows": 20,
+  "unique_valid_addresses": 20,
+  "flagged_rows": 0,
+  "rpc_mode": "live_solana_rpc",
+  "rpc_slot": 478244645,
+  "rpc_counts": {
+    "observed": 20
+  },
+  "source_mode": "live_coingecko",
+  "sponsor_api_tested": true
+}

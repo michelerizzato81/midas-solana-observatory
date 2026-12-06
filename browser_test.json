@@ -1,0 +1,14 @@
+{
+  "tested_utc": "2026-12-06T16:08:28.277129+00:00",
+  "html_sha256": "8d5700f3bf9e7d9dac21f83a2d75ee53746396ff707b15a2ddf1e20c133acf6f",
+  "browser": "Chromium in isolated test environment",
+  "desktop": true,
+  "mobile": true,
+  "filter_flagged": true,
+  "filter_clear": true,
+  "search": true,
+  "json_export": true,
+  "page_errors": 0,
+  "external_network_requests": 0,
+  "source_mode": "synthetic_fixture"
+}

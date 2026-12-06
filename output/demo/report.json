@@ -1,0 +1,88 @@
+{
+  "schema": "midas.solana.reliability.v2",
+  "source_mode": "synthetic_fixture",
+  "generated_at": "2026-12-06T12:00:00+00:00",
+  "market_collected_at": "2026-12-06T12:00:00+00:00",
+  "market_source": "Synthetic demonstration",
+  "rpc_mode": "synthetic_fixture",
+  "rpc_collected_at": "2026-12-06T12:00:00+00:00",
+  "rpc_slot": null,
+  "row_count": 5,
+  "unique_valid_addresses": 4,
+  "flagged_rows": 4,
+  "flag_counts": {
+    "duplicate_pool": 1,
+    "invalid_or_missing_price": 1,
+    "invalid_or_missing_reserve": 1,
+    "rpc_account_absent": 1,
+    "rpc_evidence_missing": 1
+  },
+  "rpc_counts": {
+    "observed": 3,
+    "absent_at_reported_slot": 1,
+    "not_checked": 1
+  },
+  "rows": [
+    {
+      "name": "Demo pool A",
+      "address": "11111111111111111111111111111111",
+      "price_usd": "1.25",
+      "reserve_usd": "2000",
+      "rpc_state": "observed",
+      "owner": "11111111111111111111111111111111",
+      "flags": []
+    },
+    {
+      "name": "Demo pool B",
+      "address": "11111111111111111111111111111112",
+      "price_usd": null,
+      "reserve_usd": "900",
+      "rpc_state": "absent_at_reported_slot",
+      "owner": null,
+      "flags": [
+        "invalid_or_missing_price",
+        "rpc_account_absent"
+      ]
+    },
+    {
+      "name": "Demo pool C",
+      "address": "11111111111111111111111111111113",
+      "price_usd": "2.5",
+      "reserve_usd": null,
+      "rpc_state": "observed",
+      "owner": "11111111111111111111111111111111",
+      "flags": [
+        "invalid_or_missing_reserve"
+      ]
+    },
+    {
+      "name": "Demo pool D",
+      "address": "11111111111111111111111111111114",
+      "price_usd": "0.1",
+      "reserve_usd": "1000",
+      "rpc_state": "not_checked",
+      "owner": null,
+      "flags": [
+        "rpc_evidence_missing"
+      ]
+    },
+    {
+      "name": "Demo duplicate A",
+      "address": "11111111111111111111111111111111",
+      "price_usd": "1.25",
+      "reserve_usd": "2000",
+      "rpc_state": "observed",
+      "owner": "11111111111111111111111111111111",
+      "flags": [
+        "duplicate_pool"
+      ]
+    }
+  ],
+  "limitations": [
+    "Collection freshness is not quote freshness.",
+    "RPC presence is evidence of an account at the reported slot, not proof it is a valid DEX pool.",
+    "No independent price or liquidity validation; no trading recommendation.",
+    "The first page and maximum 20 rows are a bounded sample, not the whole market.",
+    "Synthetic data and outcomes are demonstrations only."
+  ]
+}
