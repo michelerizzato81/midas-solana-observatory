@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "scope": "Authenticated private shared gateway feeding the existing Observatory engine; no submission modification",
+  "passed": true,
+  "project": "solana-observatory",
+  "mode": "live",
+  "checked_at": "2026-12-07T15:50:26.347703+00:00",
+  "provider_access": "authorized_gateway",
+  "pool_rows": 20,
+  "unique_valid_addresses": 20,
+  "observed_accounts": 20,
+  "flagged_rows": 0,
+  "rpc_slot": 478643759,
+  "snapshot_fresh": true,
+  "limitations": "Bounded sample; account presence is not independent DEX or price verification.",
+  "subscription_tier_independently_verified": false
+}

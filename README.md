@@ -50,3 +50,8 @@ Desktop preview of the public demonstration (synthetic interactive data and sepa
 Narrow-screen preview:
 
 ![Narrow-screen demonstration](screenshots/narrow.png)
+
+
+## Post-submission integration evidence — 7 December 2026
+
+The existing engine was retested through the authenticated private MIDAS gateway: 20 CoinGecko pool rows, 20 observed accounts at finalized slot 478643759, a fresh snapshot and 0 flagged rows. See AUTHENTICATED_GATEWAY_TEST_20261207.json. This confirms the bounded engine integration, not independent market-price accuracy or the subscription tier. No raw market data or credentials are published. The existing submitted entry and public synthetic demo are unchanged.
