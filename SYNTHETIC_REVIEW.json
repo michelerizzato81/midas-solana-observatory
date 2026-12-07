@@ -1,0 +1,34 @@
+{
+  "source_mode": "synthetic_fixture",
+  "rpc_mode": "synthetic_fixture",
+  "pool_rows": 5,
+  "unique_valid_addresses": 4,
+  "unique_account_states": {
+    "observed": 2,
+    "absent_at_reported_slot": 1,
+    "unverified_response": 0,
+    "not_checked": 1
+  },
+  "flagged_rows": 4,
+  "flag_counts": {
+    "duplicate_pool": 1,
+    "invalid_or_missing_price": 1,
+    "invalid_or_missing_reserve": 1,
+    "rpc_account_absent": 1,
+    "rpc_evidence_missing": 1
+  },
+  "snapshot_fresh": true,
+  "rpc_slot": null,
+  "limitations": [
+    "Collection freshness is not quote freshness.",
+    "RPC presence is evidence of an account at the reported slot, not proof it is a valid DEX pool.",
+    "No independent price or liquidity validation; no trading recommendation.",
+    "The first page and maximum 20 rows are a bounded sample, not the whole market.",
+    "Synthetic data and outcomes are demonstrations only."
+  ],
+  "mode": "synthetic",
+  "passed": true,
+  "market_requests": 0,
+  "rpc_requests": 0,
+  "data_attribution": "Synthetic fixtures only"
+}

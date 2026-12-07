@@ -55,3 +55,38 @@ Narrow-screen preview:
 ## Post-submission integration evidence — 7 December 2026
 
 The existing engine was retested through the authenticated private MIDAS gateway: 20 CoinGecko pool rows, 20 observed accounts at finalized slot 478643759, a fresh snapshot and 0 flagged rows. See AUTHENTICATED_GATEWAY_TEST_20261207.json. This confirms the bounded engine integration, not independent market-price accuracy or the subscription tier. No raw market data or credentials are published. The existing submitted entry and public synthetic demo are unchanged.
+
+
+## Reviewer quick start — authenticated bounded snapshot
+
+Additive post-submission reviewer aid, 7 December 2026. The original engine, interactive synthetic demo, video and submitted entry remain unchanged.
+
+From a clean checkout, Python 3.10+ and the standard library:
+
+```sh
+python3 -m unittest -v
+python3 quality.py --self-test
+python3 review_observatory.py --demo
+```
+
+All 29 tests passed: 14 original discovery tests, seven original quality tests and eight new reviewer tests. The synthetic review contains five rows, four distinct valid addresses and four flagged rows; it makes no provider or RPC requests.
+
+For an actual snapshot, use one operator-controlled local gateway with an independently authorized CoinGecko key stored in an owner-only file (mode 0600). If using a shared key, reuse the existing approved gateway and cumulative ledger instead of starting parallel independent gateways.
+
+Terminal 1:
+
+```sh
+python3 backend/run_gateway.py --authorized-key-file /path/to/private-key --state-dir /path/to/private-state --confirm-authorized
+```
+
+Terminal 2:
+
+```sh
+python3 review_observatory.py --live --gateway-socket /path/to/private-state/gateway.sock
+```
+
+The adapter uses the existing quality and account-observation engine, with a maximum of 20 pool rows, one gateway snapshot request and one exact-scope finalized getMultipleAccounts RPC call. It rejects unexpected methods, addresses, duplicate requests and malformed RPC envelopes. Reports contain aggregate counts only, not raw market data. The optional --output NEW_FILE.json writes the aggregate report to a new private file. Data by CoinGecko API.
+
+**Recorded real result:** 20 pool rows, 20 distinct valid addresses and 20 observed accounts, no flagged rows in the bounded sample, finalized slot 478703545, fresh collection timestamp, one new authenticated CoinGecko request and one finalized RPC request. The bounded gateway stopped. See LIVE_REVIEW.json. Results vary with source availability and current market data. SYNTHETIC_REVIEW.json is a separate offline scenario.
+
+Account existence is not independent proof of pool identity, price accuracy, executable liquidity or consensus health. Collection freshness is not quote freshness. No subscription tier is independently certified. No transaction, wallet operation or financial recommendation. Judging remains pending.
