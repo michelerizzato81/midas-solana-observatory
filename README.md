@@ -9,7 +9,7 @@ This additive offline module separates market-record quality from RPC account me
 
 The original review's `passed` flag establishes bounded account observation and collection freshness, not market-record correctness. An injected-response regression reproduces a passing original review with an invalid market price; the new matrix explicitly marks that row as requiring market review. Duplicate addresses are flagged on every occurrence. Corroborated metadata is not proof of DEX identity, price accuracy, executable liquidity or independent infrastructure.
 
-- [Synthetic Evidence Matrix demo](https://michelerizzato81.github.io/midas-solana-observatory/evidence-matrix.html)
+- [Synthetic Evidence Matrix demo on the reviewer site](https://michelerizzato81.github.io/midas-reviewer/observatory-evidence-matrix.html) · [HTML source (offline fallback)](docs/evidence-matrix.html)
 - [Method and import contract](EVIDENCE_MATRIX_REVIEW.md)
 - [Independent synthetic audit](EVIDENCE_MATRIX_AUDIT.json) · [synthetic example report](EVIDENCE_MATRIX_DEMO.json)
 
