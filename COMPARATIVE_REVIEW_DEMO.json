@@ -1,0 +1,182 @@
+{
+  "after": {
+    "accepted_sources": 2,
+    "collection_fresh": true,
+    "disposition_counts": {
+      "limited_or_missing_rpc_evidence": 1,
+      "market_review_required": 1,
+      "metadata_corroborated_for_review": 3,
+      "reported_absence": 1,
+      "rpc_disagreement_or_variation": 1
+    },
+    "excluded_sources": 0,
+    "invalid_address_rows": 0,
+    "rows": 7,
+    "unique_valid_addresses": 7
+  },
+  "before": {
+    "accepted_sources": 2,
+    "collection_fresh": true,
+    "disposition_counts": {
+      "market_review_required": 2,
+      "metadata_corroborated_for_review": 5,
+      "rpc_disagreement_or_variation": 1
+    },
+    "excluded_sources": 0,
+    "invalid_address_rows": 0,
+    "rows": 8,
+    "unique_valid_addresses": 7
+  },
+  "cohort": {
+    "ambiguous_duplicate_addresses": 1,
+    "common_unique_addresses": 6,
+    "comparable_unique_rows": 5,
+    "entered_sample": 1,
+    "left_sample": 1
+  },
+  "disposition_transitions": [
+    {
+      "after": "limited_or_missing_rpc_evidence",
+      "before": "metadata_corroborated_for_review",
+      "count": 1
+    },
+    {
+      "after": "market_review_required",
+      "before": "metadata_corroborated_for_review",
+      "count": 1
+    },
+    {
+      "after": "reported_absence",
+      "before": "metadata_corroborated_for_review",
+      "count": 1
+    },
+    {
+      "after": "rpc_disagreement_or_variation",
+      "before": "metadata_corroborated_for_review",
+      "count": 1
+    },
+    {
+      "after": "metadata_corroborated_for_review",
+      "before": "rpc_disagreement_or_variation",
+      "count": 1
+    }
+  ],
+  "market_flags_added": {
+    "invalid_price": 1
+  },
+  "market_flags_removed": {},
+  "matched_rows": [
+    {
+      "after_disposition": "rpc_disagreement_or_variation",
+      "after_rpc": "same_slot_conflict",
+      "before_disposition": "metadata_corroborated_for_review",
+      "before_rpc": "same_slot_agreement",
+      "market_flags_added": [],
+      "market_flags_removed": [],
+      "review_eligibility_gained": false,
+      "review_eligibility_lost": true,
+      "review_tasks": [
+        "inspect_rpc_slot_and_metadata"
+      ],
+      "sample": "sample-01"
+    },
+    {
+      "after_disposition": "market_review_required",
+      "after_rpc": "same_slot_agreement",
+      "before_disposition": "metadata_corroborated_for_review",
+      "before_rpc": "same_slot_agreement",
+      "market_flags_added": [
+        "invalid_price"
+      ],
+      "market_flags_removed": [],
+      "review_eligibility_gained": false,
+      "review_eligibility_lost": true,
+      "review_tasks": [
+        "inspect_market_record"
+      ],
+      "sample": "sample-02"
+    },
+    {
+      "after_disposition": "limited_or_missing_rpc_evidence",
+      "after_rpc": "unavailable",
+      "before_disposition": "metadata_corroborated_for_review",
+      "before_rpc": "same_slot_agreement",
+      "market_flags_added": [],
+      "market_flags_removed": [],
+      "review_eligibility_gained": false,
+      "review_eligibility_lost": true,
+      "review_tasks": [
+        "obtain_usable_rpc_evidence"
+      ],
+      "sample": "sample-03"
+    },
+    {
+      "after_disposition": "metadata_corroborated_for_review",
+      "after_rpc": "same_slot_agreement",
+      "before_disposition": "rpc_disagreement_or_variation",
+      "before_rpc": "same_slot_conflict",
+      "market_flags_added": [],
+      "market_flags_removed": [],
+      "review_eligibility_gained": true,
+      "review_eligibility_lost": false,
+      "review_tasks": [
+        "retain_for_review"
+      ],
+      "sample": "sample-04"
+    },
+    {
+      "after_disposition": "reported_absence",
+      "after_rpc": "same_slot_agreement",
+      "before_disposition": "metadata_corroborated_for_review",
+      "before_rpc": "same_slot_agreement",
+      "market_flags_added": [],
+      "market_flags_removed": [],
+      "review_eligibility_gained": false,
+      "review_eligibility_lost": true,
+      "review_tasks": [
+        "recheck_reported_absence"
+      ],
+      "sample": "sample-05"
+    }
+  ],
+  "mode": "synthetic",
+  "review_eligibility_gained": 1,
+  "review_eligibility_lost": 4,
+  "review_tasks_on_matched_rows": {
+    "inspect_market_record": 1,
+    "inspect_rpc_slot_and_metadata": 1,
+    "obtain_usable_rpc_evidence": 1,
+    "recheck_reported_absence": 1,
+    "retain_for_review": 1
+  },
+  "rpc_transitions": [
+    {
+      "after": "same_slot_agreement",
+      "before": "same_slot_agreement",
+      "count": 2
+    },
+    {
+      "after": "same_slot_conflict",
+      "before": "same_slot_agreement",
+      "count": 1
+    },
+    {
+      "after": "unavailable",
+      "before": "same_slot_agreement",
+      "count": 1
+    },
+    {
+      "after": "same_slot_agreement",
+      "before": "same_slot_conflict",
+      "count": 1
+    }
+  ],
+  "schema": "midas.observatory.comparative-review.v1",
+  "scope": [
+    "Sample changes do not imply creation, closure, listing or delisting of pools.",
+    "Matched unique addresses only; duplicate or invalid-address rows are not paired.",
+    "Tasks are non-exclusive review categories, not probabilities, market ratings or trading recommendations.",
+    "A changed evidence classification is not proof of economic or on-chain state change.",
+    "Source-group labels do not establish infrastructure independence. Imported evidence remains unverified. No raw prices or addresses are output."
+  ]
+}

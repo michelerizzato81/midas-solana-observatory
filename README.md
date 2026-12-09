@@ -3,6 +3,22 @@
 Open-source release candidate built from 6 December 2026 during the Long Tail hackathon. **Submitted to the Long Tail Analytics, Data & Media track on 6 December 2026. Judging pending.** A read-only audit tool for researchers and developers who need to inspect data quality before interpreting sampled Solana DEX market data.
 
 
+
+## Comparative Evidence Review (9 December 2026)
+
+The new bounded offline report compares two evidence reviews in chronological reference-clock order. It aligns unique valid addresses independently of market row order; duplicates are excluded rather than arbitrarily paired. Sample entry/exit counts are not inferred account lifecycle events. The review queue separately exposes market flags and RPC metadata disagreement or missing evidence, even when both occur on one row.
+
+- [Synthetic comparative review on the reviewer site](https://michelerizzato81.github.io/midas-reviewer/observatory-comparative-review.html) · [HTML source](docs/comparative-review.html)
+- [Machine-readable synthetic report](COMPARATIVE_REVIEW_DEMO.json) · [Method and import contract](COMPARATIVE_REVIEW.md)
+
+```sh
+python3 compare_evidence.py --demo
+python3 -m unittest discover -v
+python3 quality.py --self-test
+```
+
+82 tests passed (75 discovery tests plus seven existing quality self-tests); 14 new comparative-report tests cover chronological ordering, source and row permutations, duplicates, malformed addresses, empty/disjoint samples, mixed modes, flags and anonymized output. The original 215,000-assertion Evidence Matrix audit remains exactly reproducible. The synthetic example has five comparable unique rows, one ambiguous duplicate address, one sample entry and one sample exit. Four rows lose and one gains the strongest review disposition. This is a change in evidence-review eligibility, not proof of on-chain or economic change. No new provider request or live result.
+
 ## Evidence Matrix — supplemental cross-source review (9 December 2026)
 
 **[Updated 65-second demonstration on X](https://x.com/michelerizzato_/status/2130581822736380172)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
