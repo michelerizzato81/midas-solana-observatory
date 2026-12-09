@@ -5,6 +5,8 @@ Open-source release candidate built from 6 December 2026 during the Long Tail ha
 
 ## Evidence Matrix — supplemental cross-source review (9 December 2026)
 
+**[Updated 65-second demonstration on X](https://x.com/michelerizzato_/status/2130581822736380172)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
+
 This additive offline module separates market-record quality from RPC account metadata and reports evidence limitations without an invented confidence score. It distinguishes same-slot agreement, same-slot conflict, different-slot variation, agreement across slots, a single declared source group and unavailable evidence. A contradictory same-slot observation is not hidden by majority voting; repeated endpoints in the same declared group do not establish independent corroboration.
 
 The original review's `passed` flag establishes bounded account observation and collection freshness, not market-record correctness. An injected-response regression reproduces a passing original review with an invalid market price; the new matrix explicitly marks that row as requiring market review. Duplicate addresses are flagged on every occurrence. Corroborated metadata is not proof of DEX identity, price accuracy, executable liquidity or independent infrastructure.
