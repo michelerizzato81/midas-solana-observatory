@@ -1,0 +1,37 @@
+{
+  "mode": "synthetic",
+  "schema": "midas.observatory.matrix-audit.v1",
+  "source_sha256": {
+    "evidence_matrix.py": "009533482d9ff3b79243de0e9245d2b14b7f5c0f97c851ae2f8e9f92b29afd9c",
+    "observatory.py": "4e361f40baf1ee6487cf4e2f0428fd8a23f8865b3db3791dfb3670ccd0ef0506",
+    "quality.py": "2792975dce69dabaea5672f9a0c97dabeb682632080970a3807472987755e133",
+    "test_evidence_matrix.py": "2803826a2931464a7ba255b7d305e7acfdf04b73b554cae564dc71e208609761",
+    "audit_evidence_matrix.py": "6899ab603f9bde4d0b536e768f34e08c32f6227784e2a0cb78ec7e9205d86735"
+  },
+  "source_count": 3,
+  "group_partitions": 5,
+  "possible_slots": [
+    100,
+    101
+  ],
+  "possible_states_per_source": 5,
+  "unique_combinations": 5000,
+  "permutation_evaluations": 30000,
+  "end_to_end_report_evaluations": 10000,
+  "checks_passed": 215000,
+  "classification_counts": {
+    "cross_slot_agreement": 168,
+    "cross_slot_variation": 1080,
+    "same_slot_agreement": 248,
+    "same_slot_conflict": 2760,
+    "single_group_evidence": 704,
+    "unavailable": 40
+  },
+  "oracle": "Pairwise reference over normalized tuples; independent from implementation's slot grouping.",
+  "limitations": [
+    "Exhaustive only over specified synthetic 3-source finite domain, not all RPC inputs.",
+    "Unknown is not absent; different-slot disagreement may be legitimate state evolution.",
+    "Declared provider groups do not prove infrastructure independence; no network or market-price validation.",
+    "Counts are aggregate assertions and scenarios, not unique unit tests or live checks."
+  ]
+}

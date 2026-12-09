@@ -1,0 +1,194 @@
+{
+  "schema": "midas.observatory.evidence-matrix.v1",
+  "mode": "synthetic",
+  "market_collection_fresh": true,
+  "market_rows": 10,
+  "unique_valid_addresses": 9,
+  "source_status": [
+    {
+      "source_id": "rpc-a",
+      "group": "group-a",
+      "status": "accepted",
+      "slot": 100,
+      "receipt_age_seconds": 0.0,
+      "usable_rows": 8
+    },
+    {
+      "source_id": "rpc-b",
+      "group": "group-b",
+      "status": "accepted",
+      "slot": 100,
+      "receipt_age_seconds": 0.0,
+      "usable_rows": 7
+    },
+    {
+      "source_id": "rpc-c",
+      "group": "group-c",
+      "status": "accepted",
+      "slot": 101,
+      "receipt_age_seconds": 0.0,
+      "usable_rows": 8
+    }
+  ],
+  "account_class_counts": {
+    "cross_slot_agreement": 1,
+    "cross_slot_variation": 1,
+    "same_slot_agreement": 5,
+    "same_slot_conflict": 1,
+    "unavailable": 1
+  },
+  "disposition_counts": {
+    "executable_account_review": 1,
+    "limited_or_missing_rpc_evidence": 2,
+    "market_review_required": 3,
+    "metadata_corroborated_for_review": 1,
+    "reported_absence": 1,
+    "rpc_disagreement_or_variation": 2
+  },
+  "rows": [
+    {
+      "row": 1,
+      "market_flags": [],
+      "rpc": {
+        "classification": "same_slot_agreement",
+        "presence": "observed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "metadata_corroborated_for_review"
+    },
+    {
+      "row": 2,
+      "market_flags": [],
+      "rpc": {
+        "classification": "same_slot_conflict",
+        "presence": "disputed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "rpc_disagreement_or_variation"
+    },
+    {
+      "row": 3,
+      "market_flags": [],
+      "rpc": {
+        "classification": "cross_slot_variation",
+        "presence": "disputed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "rpc_disagreement_or_variation"
+    },
+    {
+      "row": 4,
+      "market_flags": [],
+      "rpc": {
+        "classification": "same_slot_agreement",
+        "presence": "absent",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "reported_absence"
+    },
+    {
+      "row": 5,
+      "market_flags": [],
+      "rpc": {
+        "classification": "cross_slot_agreement",
+        "presence": "observed",
+        "group_count": 2,
+        "slot_span": 1,
+        "usable_sources": 2,
+        "executable_observed": false
+      },
+      "disposition": "limited_or_missing_rpc_evidence"
+    },
+    {
+      "row": 6,
+      "market_flags": [],
+      "rpc": {
+        "classification": "same_slot_agreement",
+        "presence": "observed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": true
+      },
+      "disposition": "executable_account_review"
+    },
+    {
+      "row": 7,
+      "market_flags": [],
+      "rpc": {
+        "classification": "unavailable",
+        "presence": "unknown",
+        "group_count": 0,
+        "slot_span": null,
+        "usable_sources": 0,
+        "executable_observed": false
+      },
+      "disposition": "limited_or_missing_rpc_evidence"
+    },
+    {
+      "row": 8,
+      "market_flags": [
+        "duplicate_address"
+      ],
+      "rpc": {
+        "classification": "same_slot_agreement",
+        "presence": "observed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "market_review_required"
+    },
+    {
+      "row": 9,
+      "market_flags": [
+        "invalid_price"
+      ],
+      "rpc": {
+        "classification": "same_slot_agreement",
+        "presence": "observed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "market_review_required"
+    },
+    {
+      "row": 10,
+      "market_flags": [
+        "duplicate_address"
+      ],
+      "rpc": {
+        "classification": "same_slot_agreement",
+        "presence": "observed",
+        "group_count": 3,
+        "slot_span": 1,
+        "usable_sources": 3,
+        "executable_observed": false
+      },
+      "disposition": "market_review_required"
+    }
+  ],
+  "limitations": [
+    "No raw market values or public addresses in report; collection freshness is not quote freshness.",
+    "Declared groups are not proof of independent infrastructure. Receipt timestamps are caller assertions.",
+    "Different-slot variation can be legitimate; only same-slot metadata conflict is classified as such.",
+    "Agreement on absence is not evidence of permanent absence; account metadata does not prove DEX identity.",
+    "No market-price validation, scoring probability, consensus verification or trading recommendation.",
+    "External evidence is imported_unverified, not independently authenticated; no network calls."
+  ]
+}

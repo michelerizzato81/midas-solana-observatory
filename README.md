@@ -2,6 +2,27 @@
 
 Open-source release candidate built from 6 December 2026 during the Long Tail hackathon. **Submitted to the Long Tail Analytics, Data & Media track on 6 December 2026. Judging pending.** A read-only audit tool for researchers and developers who need to inspect data quality before interpreting sampled Solana DEX market data.
 
+
+## Evidence Matrix — supplemental cross-source review (9 December 2026)
+
+This additive offline module separates market-record quality from RPC account metadata and reports evidence limitations without an invented confidence score. It distinguishes same-slot agreement, same-slot conflict, different-slot variation, agreement across slots, a single declared source group and unavailable evidence. A contradictory same-slot observation is not hidden by majority voting; repeated endpoints in the same declared group do not establish independent corroboration.
+
+The original review's `passed` flag establishes bounded account observation and collection freshness, not market-record correctness. An injected-response regression reproduces a passing original review with an invalid market price; the new matrix explicitly marks that row as requiring market review. Duplicate addresses are flagged on every occurrence. Corroborated metadata is not proof of DEX identity, price accuracy, executable liquidity or independent infrastructure.
+
+- [Synthetic Evidence Matrix demo](https://michelerizzato81.github.io/midas-solana-observatory/evidence-matrix.html)
+- [Method and import contract](EVIDENCE_MATRIX_REVIEW.md)
+- [Independent synthetic audit](EVIDENCE_MATRIX_AUDIT.json) · [synthetic example report](EVIDENCE_MATRIX_DEMO.json)
+
+```sh
+python3 -m unittest discover -v
+python3 quality.py --self-test
+python3 review_evidence_matrix.py --demo
+python3 audit_evidence_matrix.py
+```
+
+Recorded on 9 December: 68 tests passed (22 existing discovery tests, seven existing quality self-tests and 39 supplemental tests). The finite-domain synthetic audit checked 5,000 combinations, 30,000 provider-order evaluations and 10,000 end-to-end report evaluations against a separate pairwise oracle, yielding 215,000 assertions with no discrepancy. These are aggregate assertion counts, not independent market observations. The new review makes no provider request and does not change the original live collector, gateway scope, API authorization or expiry. Imported evidence is always marked imported_unverified; public HTML is limited to the built-in synthetic demo. Earlier authorized live results remain separate evidence.
+
+
 ## Run
 Python 3.10+; standard library only. From the project directory:
 ```sh
